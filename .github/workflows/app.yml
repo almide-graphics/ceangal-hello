@@ -8,6 +8,8 @@ jobs:
       click: Count
   android-emulator:
     needs: app
+    # the APK is all it needs: another platform failing must not skip it
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
